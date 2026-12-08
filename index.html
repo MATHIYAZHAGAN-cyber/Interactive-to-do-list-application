@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow Pro | Smart Task Manager</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">✓</span>
+                <h2>TaskFlow<span> Pro</span></h2>
+            </div>
+
+            <p class="menu-title">WORKSPACE</p>
+
+            <nav class="sidebar-menu">
+                <button class="nav-item active" data-filter="all">
+                    <span>▦</span> All Tasks
+                </button>
+
+                <button class="nav-item" data-filter="pending">
+                    <span>◷</span> Pending
+                </button>
+
+                <button class="nav-item" data-filter="completed">
+                    <span>✓</span> Completed
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Stay focused.</p>
+                <small>Make every day productive.</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="welcome-text">YOUR PERSONAL WORKSPACE</p>
+                    <h1>My Dashboard</h1>
+                </div>
+                <div class="project-links">
+    <a href="YOUR_GITHUB_LINK" target="_blank">
+        GitHub Repo
+    </a>
+
+    <a href="YOUR_LINKEDIN_POST_LINK" target="_blank">
+        LinkedIn Post
+    </a>
+</div>
+
+                <button id="themeToggle" class="theme-button">
+                    ☾ Theme
+                </button>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+            </section>
+
+            <!-- Progress -->
+            <section class="progress-card">
+                <div class="progress-heading">
+                    <h3>Overall Progress</h3>
+                    <span id="progressText">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+            </section>
+
+            <!-- Task Section -->
+            <section class="task-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Organize your day, one task at a time.</p>
+                    </div>
+
+                    <div class="heading-actions">
+                        <button id="calendarToggleBtn" class="calendar-button">
+                             ▦ Calendar View
+                        </button>
+
+                   <button id="clearCompletedBtn" class="clear-button">
+        Clear Completed
+                    </button>
+
+                     <button id="addTaskBtn" class="add-button">
+        + Add New Task
+                    </button>
+                </div>
+
+                <!-- Search -->
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your tasks..."
+                >
+
+                <!-- Task Form -->
+                <form id="taskForm" class="task-form hidden">
+
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="Enter task title"
+                        required
+                    >
+
+                    <select id="taskCategory">
+                        <option value="Personal">Personal</option>
+                        <option value="College">College</option>
+                        <option value="Work">Work</option>
+                    </select>
+
+                    <select id="taskPriority">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+
+                    <input type="date" id="taskDate">
+
+                    <div class="form-actions">
+                        <button type="submit" class="add-button">
+                            Save Task
+                        </button>
+
+                        <button type="button" id="cancelBtn" class="cancel-button">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+<!-- Professional Calendar Section -->
+
+<section id="calendarSection" class="calendar-section hidden">
+
+    <div class="calendar-header">
+
+        <button id="prevMonth" class="month-button">
+            ❮
+        </button>
+
+        <h3 id="monthYear">December 2026</h3>
+        <button id="todayBtn" class="month-button">
+          Today
+         </button>
+
+        <button id="nextMonth" class="month-button">
+            ❯
+        </button>
+
+    </div>
+
+    <div class="calendar-weekdays">
+        <span>Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+    </div>
+
+    <div id="calendarDays" class="calendar-days"></div>
+
+    <div class="selected-date-info">
+
+        <h3 id="selectedDateText">
+            Select a date
+        </h3>
+
+        <button id="showAllDates" class="show-all-button">
+            Show All Dates
+        </button>
+
+    </div>
+
+</section>
+
+
+                <!-- Task List -->
+                <div id="taskList" class="task-list">
+                    <div class="empty-state">
+                        <h3>No tasks yet!</h3>
+                        <p>Add your first task to get started.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                © 2026 TaskFlow Pro. Stay productive.
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+
